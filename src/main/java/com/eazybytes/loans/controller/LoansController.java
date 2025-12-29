@@ -24,6 +24,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
+
 /**
  * @author Eazy Bytes
  */
@@ -180,6 +182,8 @@ public class LoansController {
     @GetMapping("/developer-details")
     public ResponseEntity<LoanDetailsDto> getLoanDetails(){
 
+        logger.info("Invoked loans contact-info API : "+ LocalDateTime.now());
+//        throw  new RuntimeException();
         return ResponseEntity.status(HttpStatus.OK)
                 .body(loanDetailsDto);
 
